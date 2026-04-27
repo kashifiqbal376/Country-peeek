@@ -4,9 +4,9 @@ function SearchBar({ query, onQueryChange }) {
       <input
         type="text"
         className="search-bar__input"
+        placeholder="Search for a country..."
         value={query}
         onChange={(e) => onQueryChange(e.target.value)}
-        placeholder="Search for a country..."
         aria-label="Search for a country"
       />
     </div>
