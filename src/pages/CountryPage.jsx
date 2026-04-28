@@ -1,5 +1,5 @@
-import { useParams, useNavigate } from "react-router-dom";
-import useCountry from "../hooks/UseCountries";
+import { useParams, useNavigate, Link } from "react-router-dom";
+import useCountry from "../hooks/useCountry";
 import "../styles/App.css";
 
 function CountryPage() {
@@ -8,10 +8,9 @@ function CountryPage() {
 
   const { country, loading, error } = useCountry(code);
 
-  // ✅ ALWAYS handle these first
   if (loading) return <p className="page-status">Loading...</p>;
   if (error) return <p className="page-status page-status--error">{error}</p>;
-  if (!country) return null;
+  if (!country) return <p className="page-status">No country found</p>;
 
   const {
     name,
@@ -63,15 +62,15 @@ function CountryPage() {
             </div>
           </div>
 
-          {/* Borders */}
+          {/* 🔥 CLICKABLE BORDERS */}
           {borders && borders.length > 0 && (
             <div className="borders">
               <strong>Border Countries:</strong>
               <div className="border-list">
                 {borders.map((b) => (
-                  <span key={b} className="border-badge">
+                  <Link key={b} to={`/country/${b}`} className="border-badge">
                     {b}
-                  </span>
+                  </Link>
                 ))}
               </div>
             </div>
