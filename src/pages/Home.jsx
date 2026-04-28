@@ -1,72 +1,53 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import CountryCard from "../components/CountryCard";
-import "../styles/App.css";
+import SearchBar from "../components/SearchBar";
+import FilterBar from "../components/FilterBar";
+import useCountries from "../hooks/useCountries";
 
 function Home() {
+  const { countries, loading, error } = useCountries();
+
   const [query, setQuery] = useState("");
-  const [countries, setCountries] = useState([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
+  const [region, setRegion] = useState("All");
+  const [sortBy, setSortBy] = useState("");
 
-  // Fetch countries when query changes
-  useEffect(() => {
-    if (!query) {
-      setCountries([]);
-      return;
-    }
-
-    const fetchCountries = async () => {
-      try {
-        setLoading(true);
-        setError(null);
-
-        const res = await fetch(
-          `https://restcountries.com/v3.1/name/${query}`
-        );
-
-        if (!res.ok) {
-          throw new Error("No countries found");
-        }
-
-        const data = await res.json();
-        setCountries(data);
-      } catch (err) {
-        setError(err.message);
-        setCountries([]);
-      } finally {
-        setLoading(false);
+  const displayed = [...(countries || [])]
+    .filter((c) =>
+      c.name.common.toLowerCase().includes(query.toLowerCase())
+    )
+    .filter((c) => region === "All" || c.region === region)
+    .sort((a, b) => {
+      if (sortBy === "name") {
+        return a.name.common.localeCompare(b.name.common);
       }
-    };
-
-    fetchCountries();
-  }, [query]);
+      if (sortBy === "population") {
+        return b.population - a.population;
+      }
+      return 0;
+    });
 
   return (
-    <div className="home">
-      {/* Search Input */}
-      <input
-        type="text"
-        placeholder="Search for a country..."
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        className="search-input"
-      />
+    <main className="home">
+      <div className="controls">
+        <SearchBar query={query} onQueryChange={setQuery} />
 
-      {/* Loading */}
-      {loading && <p className="page-status">Loading...</p>}
+        <FilterBar
+          region={region}
+          onRegionChange={setRegion}
+          sortBy={sortBy}
+          onSortChange={setSortBy}
+        />
+      </div>
 
-      {/* Error */}
-      {error && (
-        <p className="page-status page-status--error">{error}</p>
-      )}
+      {loading && <p>Loading...</p>}
+      {error && <p>Error loading countries</p>}
 
-      {/* ✅ GRID (THIS FIXES YOUR ISSUE) */}
-      <div className="country-grid">
-        {countries.map((country) => (
+      <div className="cards-grid">
+        {displayed.map((country) => (
           <CountryCard key={country.cca3} country={country} />
         ))}
       </div>
-    </div>
+    </main>
   );
 }
 

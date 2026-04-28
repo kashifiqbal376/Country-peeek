@@ -1,41 +1,36 @@
 import { useState, useEffect } from "react";
 
-function useCountry(code) {
-  const [country, setCountry] = useState(null);
-  const [loading, setLoading] = useState(true);
+function useCountries() {
+  const [countries, setCountries] = useState([]);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    if (!code) return;
-
-    const fetchCountry = async () => {
+    const fetchCountries = async () => {
       try {
         setLoading(true);
         setError(null);
 
         const res = await fetch(
-          `https://restcountries.com/v3.1/alpha/${code}`
+          "https://restcountries.com/v3.1/all?fields=name,flags,population,region,capital,cca3"
         );
 
-        if (!res.ok) {
-          throw new Error("Failed to fetch country data");
-        }
+        if (!res.ok) throw new Error("Failed to fetch");
 
         const data = await res.json();
-
-        // ✅ IMPORTANT
-        setCountry(data[0]);
+        setCountries(data);
       } catch (err) {
-        setError(err.message);
+        console.error(err);
+        setError("Error loading countries");
       } finally {
         setLoading(false);
       }
     };
 
-    fetchCountry();
-  }, [code]);
+    fetchCountries();
+  }, []);
 
-  return { country, loading, error };
+  return { countries, loading, error };
 }
 
-export default useCountry;
+export default useCountries;
