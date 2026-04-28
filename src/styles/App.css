@@ -1,84 +1,204 @@
-/* HEADER */
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f6f8;
+  color: #222;
+}
+
+/* =========================
+   HEADER
+========================= */
+
 .header {
+  background: #2563eb;
+  color: white;
+  padding: 16px 24px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 15px 30px;
-  background: #2563eb;
+}
+
+.header a {
   color: white;
-}
-
-.header__brand {
-  font-size: 20px;
-  font-weight: bold;
-}
-
-.header__nav {
-  display: flex;
-  gap: 20px;
+  text-decoration: none;
+  margin-left: 16px;
   font-weight: 500;
 }
 
-/* SEARCH */
-.search-bar {
-  padding: 20px;
+.header a:hover {
+  text-decoration: underline;
 }
 
-.search-bar__input {
-  width: 100%;
-  max-width: 480px;
-  padding: 10px;
-  border-radius: 5px;
-  border: 1px solid #ccc;
-}
+/* =========================
+   HOME PAGE
+========================= */
 
-/* HOME */
 .home {
+  max-width: 1100px;
+  margin: auto;
   padding: 20px;
 }
 
-.home__status {
-  padding: 20px;
-  color: #666;
+/* Search Input */
+.search-input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
 }
 
-.home__status--error {
-  color: red;
-}
-
-/* GRID */
-.cards-grid {
+/* Grid Layout */
+.country-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(230px, 300px));
   gap: 20px;
+  justify-content: center;
 }
+/* =========================
+   COUNTRY CARD
+========================= */
 
-/* CARD */
 .card {
-  display: block;
+  display: flex;              /* 🔥 CHANGE THIS */
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
   background: white;
   border-radius: 10px;
   overflow: hidden;
-  color: inherit;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-  transition: 0.3s;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
 }
+
+
 
 .card:hover {
   transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
 
-.card__flag {
+.card img {
   width: 100%;
-  height: 160px;
+  height: 140px;
   object-fit: cover;
 }
 
-.card__body {
-  padding: 15px;
+.card h3 {
+  margin: 10px;
+  font-size: 18px;
 }
 
-.card__name {
+.card p {
+  margin: 4px 10px;
+  font-size: 14px;
+  color: #555;
+}
+
+/* =========================
+   COUNTRY DETAIL PAGE
+========================= */
+
+.country-page {
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* Back Button */
+.back-btn {
+  padding: 8px 16px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  background: white;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.back-btn:hover {
+  background: #f0f0f0;
+}
+
+/* Layout */
+.country-page__layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: center;
+}
+
+/* Flag */
+.country-page__flag {
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* Info */
+.country-page__name {
+  font-size: 28px;
   font-weight: bold;
-  margin-bottom: 10px;
+}
+
+.country-page__official {
+  color: gray;
+  margin-bottom: 20px;
+}
+
+/* Details Grid */
+.country-page__details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* Borders */
+.border-list {
+  margin-top: 10px;
+}
+
+.border-badge {
+  display: inline-block;
+  padding: 6px 10px;
+  margin: 5px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fafafa;
+  font-size: 14px;
+}
+
+/* =========================
+   STATUS MESSAGES
+========================= */
+
+.page-status {
+  padding: 20px;
+  text-align: center;
+  color: #555;
+}
+
+.page-status--error {
+  color: red;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 768px) {
+  .country-page__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .country-page__details {
+    grid-template-columns: 1fr;
+  }
 }
