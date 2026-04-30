@@ -1,0 +1,164 @@
+/* =========================
+   GLOBAL
+========================= */
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  padding: 20px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+}
+
+.header__nav {
+  display: flex;
+  gap: 15px;
+}
+
+.header a {
+  text-decoration: none;
+}
+
+/* =========================
+   SEARCH + FILTER
+========================= */
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 10px;
+}
+
+.search-bar input {
+  padding: 10px;
+  width: 250px;
+}
+
+.filter-bar select {
+  padding: 10px;
+}
+
+/* =========================
+   GRID
+========================= */
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.card {
+  border-radius: 10px;
+  overflow: hidden;
+  padding: 10px;
+  background: white;
+}
+
+.card img {
+  width: 100%;
+}
+
+.card__name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* =========================
+   COUNTRY PAGE
+========================= */
+
+.country-page__layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.country-page img {
+  width: 100%;
+}
+
+/* =========================
+   STATUS
+========================= */
+
+.page-status {
+  margin-top: 20px;
+}
+
+.page-status--error {
+  color: red;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+  cursor: pointer;
+}
+
+/* =========================
+   DARK MODE
+========================= */
+
+body.dark {
+  background: #111;
+  color: white;
+}
+
+body.dark .card {
+  background: #222;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+/* HEADER STACK */
+@media (max-width: 600px) {
+  .header {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+
+  .search-bar input {
+    width: 100%;
+  }
+}
+
+/* GRID FIX */
+@media (max-width: 500px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* DETAIL STACK */
+@media (max-width: 700px) {
+  .country-page__layout {
+    grid-template-columns: 1fr;
+  }
+}
