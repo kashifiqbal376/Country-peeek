@@ -1,80 +1,72 @@
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import useCountry from "../hooks/useCountry";
 import "../styles/App.css";
 
 function CountryPage() {
   const { code } = useParams();
-  const navigate = useNavigate();
-
   const { country, loading, error } = useCountry(code);
 
-  if (loading) return <p className="page-status">Loading...</p>;
-  if (error) return <p className="page-status page-status--error">{error}</p>;
-  if (!country) return <p className="page-status">No country found</p>;
+  if (loading) {
+    return <p className="page-status">Loading...</p>;
+  }
 
-  const {
-    name,
-    flags,
-    population,
-    region,
-    subregion,
-    capital,
-    languages,
-    currencies,
-    borders,
-  } = country;
-
-  const languageList = languages ? Object.values(languages) : [];
-  const currencyList = currencies
-    ? Object.values(currencies).map((c) => c.name)
-    : [];
+  if (error) {
+    return (
+      <p className="page-status page-status--error">
+        {error}
+      </p>
+    );
+  }
 
   return (
     <div className="country-page">
-      {/* Back Button */}
-      <button className="back-btn" onClick={() => navigate(-1)}>
+      <Link to="/" className="back-btn">
         ← Back
-      </button>
+      </Link>
 
       <div className="country-page__layout">
-        {/* Flag */}
         <img
-          src={flags?.svg}
-          alt={name?.common}
-          className="country-page__flag"
+          src={country.flags.svg}
+          alt={`Flag of ${country.name.common}`}
         />
 
-        <div className="country-page__info">
-          <h2 className="country-page__name">{name?.common}</h2>
-          <p className="country-page__official">{name?.official}</p>
+        <div className="country-page__details">
+          <h1>{country.name.common}</h1>
 
-          <div className="country-page__details">
-            <div>
-              <p><strong>Population:</strong> {population?.toLocaleString()}</p>
-              <p><strong>Region:</strong> {region}</p>
-              <p><strong>Subregion:</strong> {subregion}</p>
-              <p><strong>Capital:</strong> {capital?.[0]}</p>
-            </div>
+          <p>
+            <strong>Capital:</strong>{" "}
+            {country.capital?.[0] ?? "N/A"}
+          </p>
 
-            <div>
-              <p><strong>Languages:</strong> {languageList.join(", ")}</p>
-              <p><strong>Currencies:</strong> {currencyList.join(", ")}</p>
-            </div>
-          </div>
+          <p>
+            <strong>Region:</strong> {country.region}
+          </p>
 
-          {/* 🔥 CLICKABLE BORDERS */}
-          {borders && borders.length > 0 && (
-            <div className="borders">
-              <strong>Border Countries:</strong>
-              <div className="border-list">
-                {borders.map((b) => (
-                  <Link key={b} to={`/country/${b}`} className="border-badge">
-                    {b}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
+          <p>
+            <strong>Subregion:</strong>{" "}
+            {country.subregion ?? "N/A"}
+          </p>
+
+          <p>
+            <strong>Population:</strong>{" "}
+            {country.population.toLocaleString()}
+          </p>
+
+          <p>
+            <strong>Languages:</strong>{" "}
+            {country.languages
+              ? Object.values(country.languages).join(", ")
+              : "N/A"}
+          </p>
+
+          <p>
+            <strong>Currencies:</strong>{" "}
+            {country.currencies
+              ? Object.values(country.currencies)
+                  .map((c) => c.name)
+                  .join(", ")
+              : "N/A"}
+          </p>
         </div>
       </div>
     </div>

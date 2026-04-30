@@ -1,43 +1,53 @@
-import { createContext, useReducer, useEffect, useContext } from "react";
+import { createContext, useContext, useEffect, useReducer } from "react";
 
 const FavouritesContext = createContext();
 
-// Reducer
-function favouritesReducer(state, action) {
+function reducer(state, action) {
   switch (action.type) {
-    case "ADD_FAVOURITE":
-      // prevent duplicates
-      if (state.some((c) => c.cca3 === action.payload.cca3)) {
-        return state;
-      }
-      return [...state, action.payload];
+    case "TOGGLE":
+      const exists = state.find(
+        (c) => c.cca3 === action.payload.cca3
+      );
 
-    case "REMOVE_FAVOURITE":
-      return state.filter((c) => c.cca3 !== action.payload);
+      if (exists) {
+        return state.filter(
+          (c) => c.cca3 !== action.payload.cca3
+        );
+      } else {
+        return [...state, action.payload];
+      }
 
     default:
       return state;
   }
 }
 
-// Provider
 export function FavouritesProvider({ children }) {
-  const saved = JSON.parse(localStorage.getItem("favourites") || "[]");
-
-  const [favourites, dispatch] = useReducer(favouritesReducer, saved);
+  const [favourites, dispatch] = useReducer(
+    reducer,
+    [],
+    () => {
+      const saved = localStorage.getItem("favourites");
+      return saved ? JSON.parse(saved) : [];
+    }
+  );
 
   useEffect(() => {
-    localStorage.setItem("favourites", JSON.stringify(favourites));
+    localStorage.setItem(
+      "favourites",
+      JSON.stringify(favourites)
+    );
   }, [favourites]);
 
   return (
-    <FavouritesContext.Provider value={{ favourites, dispatch }}>
+    <FavouritesContext.Provider
+      value={{ favourites, dispatch }}
+    >
       {children}
     </FavouritesContext.Provider>
   );
 }
 
-// Hook
 export function useFavourites() {
   return useContext(FavouritesContext);
 }

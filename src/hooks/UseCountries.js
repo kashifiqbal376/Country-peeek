@@ -1,41 +1,77 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 
-function useCountries() {
+export default function useCountries(search, region, sort) {
   const [countries, setCountries] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    const fetchCountries = async () => {
-      try {
-        setLoading(true);
-        setError(null);
+    const trimmed = search.trim();
 
-        // 🔥 400ms delay (for loading demo)
-        await new Promise((resolve) => setTimeout(resolve, 400));
+    // ✅ Prevent unnecessary fetch
+    if (!trimmed && !region) {
+      setCountries([]);
+      setError("");
+      return;
+    }
 
-        const res = await fetch(
-          "https://restcountries.com/v3.1/all?fields=name,flags,population,region,capital,cca3"
-        );
+    setLoading(true);
+    setError("");
 
-        if (!res.ok) {
-          throw new Error("Failed to fetch countries");
-        }
+    const timer = setTimeout(() => {
+      fetch("https://restcountries.com/v3.1/all")
+        .then((res) => {
+          if (!res.ok) throw new Error("Failed to fetch");
+          return res.json();
+        })
+        .then((data) => {
+          let filtered = data;
 
-        const data = await res.json();
-        setCountries(data);
-      } catch (err) {
-        console.error(err);
-        setError("Error loading countries");
-      } finally {
-        setLoading(false);
-      }
-    };
+          // 🔍 Search filter
+          if (trimmed) {
+            filtered = filtered.filter((country) =>
+              country.name.common
+                .toLowerCase()
+                .includes(trimmed.toLowerCase())
+            );
+          }
 
-    fetchCountries();
-  }, []);
+          // 🌍 Region filter
+          if (region) {
+            filtered = filtered.filter(
+              (country) => country.region === region
+            );
+          }
+
+          // 🔤 Sorting
+          if (sort === "name") {
+            filtered = [...filtered].sort((a, b) =>
+              a.name.common.localeCompare(b.name.common)
+            );
+          } else if (sort === "population") {
+            filtered = [...filtered].sort(
+              (a, b) => b.population - a.population
+            );
+          }
+
+          // ❗ Empty result handling
+          if (filtered.length === 0) {
+            setError("No countries found");
+          }
+
+          setCountries(filtered);
+        })
+        .catch(() => {
+          setError("Error loading countries");
+          setCountries([]);
+        })
+        .finally(() => {
+          setLoading(false);
+        });
+    }, 400); // ✅ debounce delay
+
+    return () => clearTimeout(timer);
+  }, [search, region, sort]);
 
   return { countries, loading, error };
 }
-
-export default useCountries;

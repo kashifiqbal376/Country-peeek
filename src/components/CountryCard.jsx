@@ -1,40 +1,44 @@
 import { Link } from "react-router-dom";
 import { useFavourites } from "../context/FavouritesContext";
+import "../styles/App.css";
 
 function CountryCard({ country }) {
-  const { flags, name, population, region, capital, cca3 } = country;
-
   const { favourites, dispatch } = useFavourites();
-  const isSaved = favourites.some((f) => f.cca3 === cca3);
 
-  function handleFavourite(e) {
-    e.stopPropagation(); // ✅ prevent navigation when clicking button
+  const isSaved = favourites.some(
+    (c) => c.cca3 === country.cca3
+  );
 
-    if (isSaved) {
-      dispatch({ type: "REMOVE_FAVOURITE", payload: cca3 });
-    } else {
-      dispatch({ type: "ADD_FAVOURITE", payload: country });
-    }
-  }
+  const toggleFavourite = () => {
+    dispatch({ type: "TOGGLE", payload: country });
+  };
 
   return (
-    <Link to={`/country/${cca3}`} className="card"> {/* ✅ MUST BE LINK */}
-      <img src={flags.svg} alt={name.common} />
+    <div className="card">
+      <Link to={`/country/${country.cca3}`}>
+        <img
+          src={country.flags.svg}
+          alt={`Flag of ${country.name.common}`}
+        />
 
-      <div className="card__body">
-        <h3>{name.common}</h3>
-        <p>Population: {population}</p>
-        <p>Region: {region}</p>
-        <p>Capital: {capital?.[0]}</p>
+        <h2 className="card__name">
+          {country.name.common}
+        </h2>
+      </Link>
 
-        <button
-          className={`fav-btn ${isSaved ? "fav-btn--saved" : ""}`}
-          onClick={handleFavourite}
-        >
-          {isSaved ? "♥ Saved" : "♡ Save"}
-        </button>
-      </div>
-    </Link>
+      <button
+        onClick={toggleFavourite}
+        className="fav-btn"
+        aria-label={
+          isSaved
+            ? `Remove ${country.name.common} from favourites`
+            : `Save ${country.name.common} to favourites`
+        }
+        aria-pressed={isSaved}
+      >
+        {isSaved ? "♥ Saved" : "♡ Save"}
+      </button>
+    </div>
   );
 }
 

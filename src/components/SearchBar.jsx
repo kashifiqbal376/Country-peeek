@@ -1,11 +1,12 @@
-function SearchBar({ query, onQueryChange }) {
+function SearchBar({ query, setQuery }) {
   return (
     <div className="search-bar">
       <input
         type="text"
         placeholder="Search for a country..."
         value={query}
-        onChange={(e) => onQueryChange(e.target.value)}
+        onChange={(e) => setQuery(e.target.value)}
+        aria-label="Search for a country"
       />
     </div>
   );
